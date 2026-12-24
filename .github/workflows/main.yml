@@ -16,7 +16,7 @@ permissions:
 jobs: 
   build:
     name: build
-    runs-on: ubuntu-slim
+    runs-on: self-hosted
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     steps: 
       - name: Checkout Code 
