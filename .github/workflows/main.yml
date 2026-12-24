@@ -31,6 +31,7 @@ jobs:
 
   test: 
     runs-on: ubuntu-slim
+    needs: build
     steps: 
       - name: Test 
         run: echo "code is tested"
@@ -40,6 +41,7 @@ jobs:
 
   deploy: 
     runs-on: ubuntu-slim
+    needs: test
     steps: 
       - name: deploy
         run: echo "code is deployed"
