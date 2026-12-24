@@ -14,8 +14,14 @@ permissions:
   
   
 jobs: 
-  build: 
-    runs-on: ubuntu-slim
+  build:
+    name: Test on ${{ matrix.os }} (Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [20, 22, 24]
+        
     steps: 
       - name: Checkout Code 
         uses: actions/checkout@v4 
@@ -29,20 +35,12 @@ jobs:
       - name: Build 
         run: npm install 
 
-  test: 
-    runs-on: ubuntu-slim
-    needs: build
-    steps: 
       - name: Test 
         run: echo "code is tested"
 
       - name: secure 
         run: echo "security checks performed" 
 
-  deploy: 
-    runs-on: ubuntu-slim
-    needs: test
-    steps: 
       - name: deploy
         run: echo "code is deployed"
 
