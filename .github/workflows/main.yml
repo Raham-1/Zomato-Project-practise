@@ -1,4 +1,4 @@
-name: Secure DevSecOps Pipeline 
+name: Secure DevSecOps Pipeline  
  
 on: 
   push: 
