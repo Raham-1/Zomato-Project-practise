@@ -1,11 +1,14 @@
 name: Secure DevSecOps Pipeline  
  
-on: 
-  push: 
-    branches: 
-      - master 
-      - release 
-  workflow_dispatch:  
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Target branch'
+        type: choice
+        options: [master, release]
+        default: 'master'
+ 
 
 permissions:
   contents: write
@@ -16,18 +19,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: ${{ matrix.os }}
-
-    strategy:
-      fail-fast: false
-      matrix:
-        os:
-          - ubuntu-latest
-          - windows-latest
-        node-version:
-          - '20'
-          - '22'
-          - '24'
+    runs-on: ubuntu-slim
           
     steps: 
       - name: Checkout Code 
