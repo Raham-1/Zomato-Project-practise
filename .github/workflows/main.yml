@@ -13,10 +13,22 @@ permissions:
   copilot-requests: write
   
   
-jobs: 
+
+jobs:
   build:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-    runs-on: ubuntu-slim
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+        node-version:
+          - '20'
+          - '22'
+          - '24'
+          
     steps: 
       - name: Checkout Code 
         uses: actions/checkout@v4 
