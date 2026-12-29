@@ -38,5 +38,9 @@ jobs:
       - name: deploy
         run: echo "code is deployed"
 
+      - name: Rollback
+        if: failure()
+        run: echo "kubectl rollout undo deployemnt swiggy"
+
 
       
