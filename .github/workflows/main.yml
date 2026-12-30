@@ -33,6 +33,7 @@ jobs:
         run: npm install 
 
   test:
+    needs: build
     runs-on: ubuntu-slim
     steps:
      
@@ -40,12 +41,14 @@ jobs:
         run: echo "code is tested"
 
   security:
+    needs: test
     runs-on: ubuntu-slim
     steps:
       - name: secure 
         run: echo "security checks performed" 
 
   deploy:
+    needs: security
     runs-on: ubuntu-slim
     steps:
       - name: deploy
