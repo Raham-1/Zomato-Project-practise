@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-slim
+    runs-on: self-hosted
           
     steps: 
       - name: Checkout Code 
@@ -31,26 +31,13 @@ jobs:
     
       - name: Build 
         run: npm install 
-
-  test:
-    needs: build
-    runs-on: ubuntu-slim
-    steps:
      
       - name: Test 
         run: echo "code is tested"
 
-  security:
-    needs: test
-    runs-on: ubuntu-slim
-    steps:
       - name: secure 
         run: echo "security checks performed" 
-
-  deploy:
-    needs: security
-    runs-on: ubuntu-slim
-    steps:
+      
       - name: deploy
         run: echo "code is deployed"
 
